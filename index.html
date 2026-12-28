@@ -2,222 +2,168 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="x-dns-prefetch-control" content="off" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Студия Виктории Рассохиной — косметология в Краснодаре</title>
   <meta name="description" content="Студия красоты Виктории Рассохиной в Краснодаре: эстетическая и аппаратная косметология, СПА-программы, коррекция тела, шугаринг. Актуальный прайс-лист и онлайн-запись." />
-  <meta name="theme-color" content="#FBF8F6" />
+  <meta name="theme-color" content="#faf2f6" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Студия Виктории Рассохиной" />
   <meta property="og:description" content="Эстетическая косметология, аппаратные методики, СПА-программы и депиляция в Краснодаре." />
   <meta property="og:image" content="https://studvic.ru/victoria-photo.jpg" />
-  <link rel="icon" href="logo.png" type="image/png" />
-
+  <meta property="og:url" content="https://studvic.ru/" />
+  <meta property="og:locale" content="ru_RU" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BeautySalon",
+      "name": "Студия Виктории Рассохиной",
+      "url": "https://studvic.ru/",
+      "image": "https://studvic.ru/2.jpg",
+      "telephone": "+79184932008",
+      "openingHours": "Mo-Su 09:00-21:00",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "ул. Героя Яцкова И. В., 15, корпус 2",
+        "addressLocality": "Краснодар",
+        "addressCountry": "RU"
+      }
+    }
+  </script>
+  <link rel="canonical" href="https://studvic.ru/" />
+  <link rel="icon" href="assets/vr.svg" type="image/svg+xml" />
   <link rel="preload" href="fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/cormorant-garamond-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/cormorant-garamond-cyrillic-500-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/beauty.webp" as="image" />
+  <link rel="preload" href="assets/devices.webp" as="image" />
+  <script>
+    try {
+      if (localStorage.getItem('vr-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css" />
+  <link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css" />
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <!-- SheetJS нужен, чтобы читать prices.xlsx прямо в браузере -->
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
-  <script>document.documentElement.classList.add('js');</script>
+  <script defer src="vendor/sheetjs/xlsx.full.min.js"></script>
+  <script defer src="js/app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="vr" viewBox="0 0 90 78">
+      <path d="M0 1H14Q10 3 14 14L34.6 74 56 10Q59 2 54 1H63Q59 2 57 10L35 77H27L6 13Q3 3 0 1Z"/>
+      <path fill-rule="evenodd" d="M37 1H61C89 1 98 25 68 39L81 67Q84 74 89 77H78L62 42Q48 48 48 58V67Q48 75 52 77H37Q41 75 41 67V11Q41 3 37 1ZM48 54C50 46 63 42 69 37C83 26 81 2 61 2H56Q48 2 48 10Z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.25"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2m11.2 11.2 2.2 2.2m0-15.6-2.2 2.2M6.4 17.6l-2.2 2.2"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 14.2A9.2 9.2 0 0 1 9.8 3.1a9.25 9.25 0 1 0 11.1 11.1Z"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M8.2 3.6a2 2 0 0 0-2.5-1.1L3.8 3.2A2.2 2.2 0 0 0 2.5 5.6a19 19 0 0 0 15.9 15.9 2.2 2.2 0 0 0 2.4-1.3l.7-1.9a2 2 0 0 0-1.1-2.5L17 14.3a2 2 0 0 0-2.1.3l-1.3 1a14 14 0 0 1-5.2-5.2l1-1.3A2 2 0 0 0 9.7 7Z"/></symbol>
+    <symbol id="location" viewBox="0 0 24 24"><circle cx="12" cy="10" r="2.8"/><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="2.5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></symbol>
+    <symbol id="flower" viewBox="0 0 48 48">
+      <g fill="currentColor">
+        <ellipse cx="24" cy="13" rx="4" ry="11" transform="rotate(0 24 24)"/><ellipse cx="24" cy="13" rx="4" ry="11" transform="rotate(45 24 24)"/><ellipse cx="24" cy="13" rx="4" ry="11" transform="rotate(90 24 24)"/><ellipse cx="24" cy="13" rx="4" ry="11" transform="rotate(135 24 24)"/><ellipse cx="24" cy="13" rx="4" ry="11" transform="rotate(180 24 24)"/><ellipse cx="24" cy="13" rx="4" ry="11" transform="rotate(225 24 24)"/><ellipse cx="24" cy="13" rx="4" ry="11" transform="rotate(270 24 24)"/><ellipse cx="24" cy="13" rx="4" ry="11" transform="rotate(315 24 24)"/>
+      </g>
+    </symbol>
+  </svg>
 
-  <!-- НАВИГАЦИЯ -->
   <header class="navbar" id="navbar">
-    <div class="container nav-container">
-      <a href="#top" class="nav-logo" aria-label="Студия Виктории Рассохиной — на главную">
-        <span class="logo-mark"><img src="logo.png" alt="" width="293" height="211" /></span>
-        <span class="nav-logo-text">
-          <strong>Студия Виктории Рассохиной</strong>
-          <small>Эстетическая косметология</small>
-        </span>
-      </a>
-      <nav class="nav-links" aria-label="Основное меню">
+    <a href="#top" class="brand" aria-label="Студия Виктории Рассохиной, на главную"><svg class="monogram" aria-hidden="true" viewBox="0 0 90 78"><use href="#vr"/></svg>
+        <span>Студия Виктории<br>Рассохиной</span></a>
+    <div class="navigation">
+      <div class="menu-pill">
+        <button id="menuBtn" class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="burger" aria-hidden="true"></span><span class="menu-label">Меню</span>
+        </button>
+        <button id="themeBtn" class="circle" type="button" aria-label="Тёмная тема" aria-pressed="false">
+          <svg aria-hidden="true" class="icon sun" viewBox="0 0 24 24"><use href="#sun"/></svg><svg aria-hidden="true" class="icon moon" viewBox="0 0 24 24"><use href="#moon"/></svg>
+        </button>
+        <a class="progress" href="#top" aria-label="В начало страницы"><span id="progress">0%</span></a>
+      </div>
+      <nav class="menu" id="menu" aria-label="Главное меню" hidden>
+        <a href="#directions">Направления</a>
+        <a href="#services">Прайс-лист</a>
         <a href="#about">О студии</a>
         <a href="#masters">Специалисты</a>
-        <a href="#services">Услуги</a>
-        <a href="#map">Адрес</a>
         <a href="#contact">Контакты</a>
-        <a href="https://wa.me/79184932008" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Записаться</a>
+        <a href="tel:+79184932008" class="menu-phone">+7 (918) 493-20-08</a>
       </nav>
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer">
-        <i class="fas fa-bars" aria-hidden="true"></i>
-      </button>
+    </div>
+    <div class="header-actions">
+      <a class="circle phone" href="tel:+79184932008" aria-label="Позвонить в студию"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#phone"/></svg></a>
+      <a href="#contact" class="btn lavender" data-book>Записаться <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#diagonal"/></svg></a>
     </div>
   </header>
 
-  <!-- МОБИЛЬНОЕ МЕНЮ -->
-  <div class="drawer-overlay" id="drawerOverlay"></div>
-  <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Меню" inert>
-    <div class="drawer-head">
-      <span>Меню</span>
-      <button class="drawer-close" id="drawerClose" type="button" aria-label="Закрыть меню"><i class="fas fa-times" aria-hidden="true"></i></button>
-    </div>
-    <nav aria-label="Мобильное меню">
-      <a href="#about"><i class="fas fa-circle-info" aria-hidden="true"></i> О студии</a>
-      <a href="#masters"><i class="fas fa-users" aria-hidden="true"></i> Специалисты</a>
-      <a href="#services"><i class="fas fa-list-ul" aria-hidden="true"></i> Услуги и прайс</a>
-      <a href="#map"><i class="fas fa-location-dot" aria-hidden="true"></i> Как найти</a>
-      <a href="#contact"><i class="fas fa-comments" aria-hidden="true"></i> Контакты</a>
-    </nav>
-    <div class="drawer-foot">
-      <a href="tel:+79184932008" class="btn btn-outline"><i class="fas fa-phone" aria-hidden="true"></i> +7 (918) 493-20-08</a>
-      <a href="https://wa.me/79184932008" target="_blank" rel="noopener" class="btn btn-primary">Записаться в WhatsApp</a>
-    </div>
-  </div>
-
   <main id="main">
-    <!-- ГЛАВНЫЙ ЭКРАН -->
-    <div class="hero" id="top">
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <div class="hero-badge"><span class="dot" aria-hidden="true"></span> Запись открыта</div>
-          <h1>Красота,<em>которая вдохновляет</em></h1>
-          <p class="hero-sub">
-            Сертифицированный специалист, руководитель студии. Работаем на профессиональном
-            оборудовании с качественными препаратами. Безопасность и эффективность — наш приоритет.
-          </p>
-          <div class="hero-buttons">
-            <a href="#services" class="btn btn-primary"><i class="fas fa-spa" aria-hidden="true"></i> Услуги и прайс</a>
-            <a href="#contact" class="btn btn-outline">Связаться</a>
-          </div>
-          <div class="hero-stats">
-            <div><div class="stat-num">10+</div><div class="stat-label">Лет опыта</div></div>
-            <div><div class="stat-num">2000+</div><div class="stat-label">Клиентов</div></div>
-            <div><div class="stat-num">3</div><div class="stat-label">Специалиста</div></div>
-          </div>
-        </div>
-        <div class="hero-photo">
-          <figure class="photo-card">
-            <div class="photo-frame">
-              <img src="victoria-photo.jpg" width="802" height="1200" alt="Виктория Рассохина, руководитель студии" fetchpriority="high" />
-            </div>
-            <figcaption>Профессиональный уход &amp; эстетика</figcaption>
-          </figure>
-        </div>
+    <section class="hero" id="top" aria-labelledby="headline">
+      <div class="orbit" aria-hidden="true">
+        <div class="orbit-slot" style="--i:0"><div class="tile"><div class="shot" style="--col:1;--row:0"></div></div></div>
+        <div class="orbit-slot" style="--i:1"><div class="tile"><div class="shot" style="--col:0;--row:1"></div></div></div>
+        <div class="orbit-slot" style="--i:2"><div class="tile"><div class="shot device rf"></div></div></div>
+        <div class="orbit-slot" style="--i:3"><div class="tile"><div class="shot" style="--col:2;--row:0"></div></div></div>
+        <div class="orbit-slot" style="--i:4"><div class="tile"><div class="shot" style="--col:1;--row:1"></div></div></div>
+        <div class="orbit-slot" style="--i:5"><div class="tile"><div class="shot" style="--col:1;--row:2"></div></div></div>
+        <div class="orbit-slot" style="--i:6"><div class="tile"><div class="shot" style="--col:3;--row:0"></div></div></div>
+        <div class="orbit-slot" style="--i:7"><div class="tile"><div class="shot" style="--col:2;--row:1"></div></div></div>
+        <div class="orbit-slot" style="--i:8"><div class="tile"><div class="shot" style="--col:0;--row:2"></div></div></div>
+        <div class="orbit-slot" style="--i:9"><div class="tile"><div class="shot" style="--col:0;--row:0"></div></div></div>
       </div>
-    </div>
-
-    <!-- ПРЕИМУЩЕСТВА -->
-    <div class="container advantages-wrap">
-      <div class="advantages reveal">
-        <div class="advantages-grid">
-          <div class="adv-item">
-            <div class="adv-icon"><i class="fas fa-award" aria-hidden="true"></i></div>
-            <p class="adv-title">Сертификаты</p>
-            <p>Подтверждённая квалификация по каждому направлению</p>
-          </div>
-          <div class="adv-item">
-            <div class="adv-icon"><i class="fas fa-microscope" aria-hidden="true"></i></div>
-            <p class="adv-title">Оборудование</p>
-            <p>Аппараты премиум-класса для безопасных процедур</p>
-          </div>
-          <div class="adv-item">
-            <div class="adv-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
-            <p class="adv-title">Безопасность</p>
-            <p>Стерильность, одноразовые материалы, протоколы</p>
-          </div>
-          <div class="adv-item">
-            <div class="adv-icon"><i class="fas fa-heart" aria-hidden="true"></i></div>
-            <p class="adv-title">Индивидуально</p>
-            <p>Подбор программы ухода под ваши особенности</p>
-          </div>
-        </div>
+      <div class="hero-copy">
+        <svg aria-hidden="true" class="icon bloom" viewBox="0 0 24 24"><use href="#flower"/></svg>
+        <h1 id="headline">Эстетическая<br><em>косметология</em></h1>
+        <a class="btn dark" href="#services">Услуги и цены <svg aria-hidden="true" class="icon down" viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
       </div>
-    </div>
-
-    <!-- О СТУДИИ -->
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="eyebrow">О нас</div>
-          <h2 class="section-title" id="about-title">Студия красоты</h2>
-          <p class="section-desc">Место, где профессионализм встречается с заботой о каждом клиенте</p>
-        </div>
-        <div class="about-text reveal">
-          <p>
-            Меня зовут Виктория, я сертифицированный специалист и руководитель студии.
-            Мы работаем на оборудовании премиум-класса, используем проверенные методики и качественные препараты.
-          </p>
-          <p>
-            <strong>В студии принимают:</strong> специалист по эстетике лица и тела, специалист по депиляции,
-            мастер ногтевого сервиса — всё в одном месте для вашего комфорта.
-          </p>
-        </div>
-
-        <div class="gallery reveal" role="region" aria-roledescription="карусель" aria-label="Фотографии студии">
-          <div class="gallery-track" id="galleryTrack" tabindex="0">
-            <figure class="gallery-item"><img src="1.jpg" width="1600" height="1200" alt="Подсвеченная вывеска студии «VR — Виктории Рассохиной» у входа" loading="lazy" decoding="async" style="object-position: 68% 50%"></figure>
-            <figure class="gallery-item"><img src="2.jpg" width="1200" height="1600" alt="Зона ожидания с розовым диванчиком и сертификатами на стене" loading="lazy" decoding="async"></figure>
-            <figure class="gallery-item"><img src="3.jpg" width="1600" height="1200" alt="Кабинет ногтевого сервиса с зеркалом с подсветкой" loading="lazy" decoding="async"></figure>
-            <figure class="gallery-item"><img src="4.jpg" width="1200" height="1600" alt="Вход в процедурный кабинет рядом с вывеской студии" loading="lazy" decoding="async"></figure>
-            <figure class="gallery-item"><img src="5.jpg" width="1200" height="1600" alt="Процедурный кабинет с кушеткой и фиолетовой шторой" loading="lazy" decoding="async"></figure>
-          </div>
-          <div class="gallery-nav">
-            <button class="round-nav" id="galleryPrev" type="button" aria-label="Предыдущие фото"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-            <button class="round-nav" id="galleryNext" type="button" aria-label="Следующие фото"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
-          </div>
-        </div>
+      <nav class="quick-links" aria-label="Перейти к ценам">
+        <a href="#services" data-category="spa">СПА-программы</a>
+        <a href="#services" data-category="esthetic">Уход за лицом</a>
+        <a href="#services" data-category="hardware">Аппаратная косметология</a>
+        <a href="#services" data-category="body">Коррекция тела</a>
+        <a href="#services" data-category="epilation">Эпиляция</a>
+      </nav>
+      <div class="hero-foot">
+        <a href="#directions" class="scroll-hint"><span class="circle"><svg aria-hidden="true" class="icon down" viewBox="0 0 24 24"><use href="#arrow"/></svg></span>Листайте вниз</a>
+        <button class="circle motion-btn" type="button" aria-label="Остановить анимацию"><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24"><use href="#pause"/></svg><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24"><use href="#play"/></svg></button>
+        <a href="#map" class="location"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#location"/></svg><span>Краснодар<span class="street">, ул. Героя Яцкова, 15к2</span></span></a>
       </div>
     </section>
 
-    <!-- КОМАНДА -->
-    <section class="section masters" id="masters" aria-labelledby="masters-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="eyebrow">Команда</div>
-          <h2 class="section-title" id="masters-title">Наши специалисты</h2>
-          <p class="section-desc">Опытные мастера, влюблённые в своё дело</p>
-        </div>
-        <div class="masters-grid">
-          <article class="master-card reveal d1">
-            <div class="master-img">
-              <img src="victoria-photo2.jpg" width="802" height="1200" alt="Виктория Рассохина" loading="lazy" decoding="async" />
-              <span class="master-tag"><i class="fas fa-crown" aria-hidden="true"></i>Руководитель</span>
-            </div>
-            <div class="master-info">
-              <h3>Виктория Рассохина</h3>
-              <div class="master-role">Специалист по эстетике лица и тела</div>
-              <p>Сертифицированный специалист по аппаратным и эстетическим методикам.</p>
-            </div>
-          </article>
-          <article class="master-card reveal d2">
-            <div class="master-img">
-              <img src="Ella.jpg" width="960" height="1280" alt="Элла, специалист по депиляции" loading="lazy" decoding="async" style="object-position: 50% 40%" />
-            </div>
-            <div class="master-info">
-              <h3>Элла</h3>
-              <div class="master-role">Специалист по депиляции</div>
-              <p>Профессиональный шугаринг и восковая депиляция. Бережный подход.</p>
-            </div>
-          </article>
-          <article class="master-card reveal d3">
-            <div class="master-img">
-              <i class="fas fa-hand-sparkles placeholder" aria-hidden="true"></i>
-            </div>
-            <div class="master-info">
-              <h3>Ирина</h3>
-              <div class="master-role">Мастер ногтевого сервиса</div>
-              <p>Маникюр, педикюр, дизайн ногтей. Аккуратность и безупречный результат.</p>
-            </div>
-          </article>
-        </div>
-      </div>
+    <section class="directions" id="directions" aria-label="Направления ухода">
+      <a class="category" href="#services" data-category="esthetic" aria-label="Уход за лицом, услуги и цены">
+        <video poster="assets/video/face.webp" data-src="assets/video/face.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <h2>Лицо</h2>
+        <span class="btn white">Услуги и цены <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#diagonal"/></svg></span>
+      </a>
+      <a class="category" href="#services" data-category="spa" aria-label="СПА-программы, услуги и цены">
+        <video poster="assets/video/tools.webp" data-src="assets/video/tools.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <h2>СПА</h2>
+        <span class="btn white">Услуги и цены <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#diagonal"/></svg></span>
+      </a>
+      <a class="category" href="#services" data-category="body" aria-label="Уход за телом, услуги и цены">
+        <video poster="assets/video/body.webp" data-src="assets/video/body.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <h2>Тело</h2>
+        <span class="btn white">Услуги и цены <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#diagonal"/></svg></span>
+      </a>
+      <button class="circle motion-btn" type="button" aria-label="Остановить анимацию"><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24"><use href="#pause"/></svg><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24"><use href="#play"/></svg></button>
     </section>
 
-    <!-- УСЛУГИ И ПРАЙС-ЛИСТ (данные из prices.xlsx) -->
     <section class="section" id="services" aria-labelledby="services-title">
       <div class="container">
-        <div class="section-head reveal">
-          <div class="eyebrow">Услуги</div>
-          <h2 class="section-title" id="services-title">Прайс-лист</h2>
-          <p class="section-desc">Выберите направление, чтобы увидеть перечень процедур и стоимость</p>
+        <div class="section-head">
+          <h2 id="services-title">Прайс-<em>лист</em></h2>
+          <label class="price-search"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#search"/></svg>
+            <input id="priceSearch" type="search" placeholder="Найти процедуру" aria-label="Поиск по всем услугам" autocomplete="off" />
+          </label>
         </div>
 
         <!-- Панель администратора: откройте сайт с ?admin=1 или нажмите Shift+Alt+A -->
         <div class="admin-panel" id="adminPanel">
-          <h3><i class="fas fa-file-excel" style="color:#107C41" aria-hidden="true"></i> Проверка прайс-листа (Excel)</h3>
+          <h3><i class="fas fa-file-excel" aria-hidden="true"></i> Проверка прайс-листа (Excel)</h3>
           <p>
             Загрузите изменённый <strong>prices.xlsx</strong>, чтобы увидеть, как он будет выглядеть, и получить список ошибок.
             Это только <strong>предпросмотр в вашем браузере</strong>: посетители увидят изменения после того,
@@ -228,21 +174,22 @@
               <i class="fas fa-upload" aria-hidden="true"></i> Проверить файл (.xlsx / .csv)
               <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" class="sr-only" />
             </label>
-            <button class="btn-excel" id="downloadExcelBtn" type="button"><i class="fas fa-download" aria-hidden="true"></i> Скачать текущий Excel</button>
+            <a class="btn-excel" id="downloadExcelBtn" href="prices.xlsx" download="prices.xlsx"><i class="fas fa-download" aria-hidden="true"></i> Скачать текущий Excel</a>
             <button class="btn-excel" id="resetPreviewBtn" type="button"><i class="fas fa-rotate-left" aria-hidden="true"></i> Вернуть как на сайте</button>
           </div>
           <div class="admin-status" id="adminStatus" role="status" aria-live="polite"></div>
         </div>
 
-        <div class="services-tabs reveal" role="tablist" aria-label="Направления услуг">
-          <button class="tab-btn" role="tab" id="tab-esthetic" aria-controls="esthetic" aria-selected="true" data-tab="esthetic"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>Эстетическая</button>
-          <button class="tab-btn" role="tab" id="tab-spa" aria-controls="spa" aria-selected="false" tabindex="-1" data-tab="spa"><i class="fas fa-spa" aria-hidden="true"></i>СПА-программы</button>
-          <button class="tab-btn" role="tab" id="tab-hardware" aria-controls="hardware" aria-selected="false" tabindex="-1" data-tab="hardware"><i class="fas fa-bolt" aria-hidden="true"></i>Аппаратная</button>
-          <button class="tab-btn" role="tab" id="tab-body" aria-controls="body" aria-selected="false" tabindex="-1" data-tab="body"><i class="fas fa-person-rays" aria-hidden="true"></i>Коррекция тела</button>
-          <button class="tab-btn" role="tab" id="tab-epilation" aria-controls="epilation" aria-selected="false" tabindex="-1" data-tab="epilation"><i class="fas fa-leaf" aria-hidden="true"></i>Эпиляция</button>
+        <div class="services-tabs" role="tablist" aria-label="Направления услуг">
+          <button class="tab-btn" role="tab" id="tab-esthetic" aria-controls="esthetic" aria-selected="true" data-tab="esthetic">Уход за лицом</button>
+          <button class="tab-btn" role="tab" id="tab-spa" aria-controls="spa" aria-selected="false" tabindex="-1" data-tab="spa">СПА-программы</button>
+          <button class="tab-btn" role="tab" id="tab-hardware" aria-controls="hardware" aria-selected="false" tabindex="-1" data-tab="hardware">Аппаратная косметология</button>
+          <button class="tab-btn" role="tab" id="tab-body" aria-controls="body" aria-selected="false" tabindex="-1" data-tab="body">Коррекция тела</button>
+          <button class="tab-btn" role="tab" id="tab-epilation" aria-controls="epilation" aria-selected="false" tabindex="-1" data-tab="epilation">Эпиляция</button>
         </div>
 
-        <div class="services-panel reveal" id="servicesContainer" aria-live="polite" aria-busy="true">
+        <div class="services-panel" id="servicesContainer" aria-live="polite" aria-busy="true">
+          <noscript><a class="btn outline" href="prices.xlsx" download="prices.xlsx">Скачать прайс-лист</a></noscript>
           <div id="esthetic" class="service-category active" role="tabpanel" aria-labelledby="tab-esthetic" tabindex="0"></div>
           <div id="spa" class="service-category" role="tabpanel" aria-labelledby="tab-spa" tabindex="0"></div>
           <div id="hardware" class="service-category" role="tabpanel" aria-labelledby="tab-hardware" tabindex="0"></div>
@@ -250,113 +197,140 @@
           <div id="epilation" class="service-category" role="tabpanel" aria-labelledby="tab-epilation" tabindex="0"></div>
         </div>
 
-        <div class="services-cta reveal">
-          <span>Не нашли нужную процедуру? Подберём программу под вас.</span>
-          <a href="https://wa.me/79184932008" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i class="fab fa-whatsapp" aria-hidden="true"></i> Написать в WhatsApp</a>
+        <button id="clearSearch" class="tab-btn" type="button" hidden>Все направления <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button>
+        <div id="searchResults" role="region" aria-label="Результаты поиска" hidden></div>
+        <p id="searchStatus" role="status" class="sr-only"></p>
+        <p class="service-note">У процедур есть противопоказания. Перед процедурой проконсультируйтесь со специалистом.</p>
+        <div class="services-cta">
+          <span>Нужна помощь с выбором процедуры?</span>
+          <a class="btn lavender" href="https://wa.me/79184932008" target="_blank" rel="noopener noreferrer">Спросить в WhatsApp <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#diagonal"/></svg></a>
         </div>
       </div>
     </section>
 
-    <!-- КАРТА -->
-    <section class="section" id="map" aria-labelledby="map-title" style="padding-top:0">
+    <section class="section about" id="about" aria-labelledby="about-title">
       <div class="container">
-        <div class="section-head reveal">
-          <div class="eyebrow">Адрес</div>
-          <h2 class="section-title" id="map-title">Как нас найти</h2>
-        </div>
-        <div class="map-card reveal">
-          <div class="map-attrib">
-            <a href="https://yandex.ru/maps/35/krasnodar/?utm_medium=mapframe&utm_source=maps" tabindex="-1" aria-hidden="true">Краснодар</a>
-            <iframe title="Карта: ул. Героя Яцкова И.В., 15к2, Краснодар" loading="lazy" src="https://yandex.ru/map-widget/v1/?from=mapframe&ll=39.040135%2C45.070855&mode=whatshere&source=mapframe&um=constructor%253A1a2b3c4d5e6f7g8h9i0j&utm_source=mapframe&whatshere%5Bpoint%5D=39.040135%2C45.070855&whatshere%5Bzoom%5D=17&z=17" allowfullscreen></iframe>
+        <div class="intro">
+          <h2 id="about-title">О <em>студии</em></h2>
+          <div class="intro-copy">
+            <p>Меня зовут Виктория Рассохина. Я руковожу студией в Краснодаре и провожу процедуры для лица и тела.</p>
+            <p>Вместе с Эллой и Ириной мы помогаем подобрать уход за кожей, делаем депиляцию, маникюр и педикюр. Для каждой процедуры используем стерильные инструменты и одноразовые материалы.</p>
           </div>
-          <div class="map-info">
-            <div><i class="fas fa-location-dot" aria-hidden="true"></i><span>ул. Героя Яцкова И.В., д. 15, корпус 2</span></div>
-            <div><i class="fas fa-clock" aria-hidden="true"></i><span>Ежедневно 9:00 – 21:00</span></div>
-            <div><i class="fas fa-city" aria-hidden="true"></i><span>Краснодар</span></div>
+        </div>
+        <dl class="stats">
+          <div><dt>Лет опыта</dt><dd>10+</dd></div>
+          <div><dt>Клиентов</dt><dd>2 000+</dd></div>
+          <div><dt>Специалиста</dt><dd>3</dd></div>
+        </dl>
+        <div class="gallery" role="region" aria-roledescription="карусель" aria-label="Фотографии студии">
+          <div class="gallery-track" id="galleryTrack" tabindex="0">
+            <figure class="gallery-item"><img src="1.jpg" width="1600" height="1200" alt="Подсвеченная вывеска студии «VR — Виктории Рассохиной» у входа" loading="lazy" decoding="async" style="object-position: 68% 50%"></figure>
+            <figure class="gallery-item"><img src="2.jpg" width="1200" height="1600" alt="Зона ожидания с розовым диванчиком и сертификатами на стене" loading="lazy" decoding="async"></figure>
+            <figure class="gallery-item"><img src="3.jpg" width="1600" height="1200" alt="Кабинет ногтевого сервиса с зеркалом с подсветкой" loading="lazy" decoding="async"></figure>
+            <figure class="gallery-item"><img src="4.jpg" width="1200" height="1600" alt="Вход в процедурный кабинет рядом с вывеской студии" loading="lazy" decoding="async"></figure>
+            <figure class="gallery-item"><img src="5.jpg" width="1200" height="1600" alt="Процедурный кабинет с кушеткой и фиолетовой шторой" loading="lazy" decoding="async"></figure>
+          </div>
+          <div class="gallery-nav">
+            <button type="button" class="circle" id="galleryPrev" aria-label="Предыдущие фотографии"><svg aria-hidden="true" class="icon left" viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
+            <button type="button" class="circle" id="galleryNext" aria-label="Следующие фотографии"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- КОНТАКТЫ -->
-    <section class="section" id="contact" aria-labelledby="contact-title" style="padding-top:0">
+    <section class="section" id="masters" aria-labelledby="masters-title">
       <div class="container">
-        <div class="section-head reveal">
-          <div class="eyebrow">Связь</div>
-          <h2 class="section-title" id="contact-title">Контакты</h2>
-        </div>
-        <div class="contact-grid reveal">
-          <div class="contact-card">
-            <h3><i class="fas fa-phone" aria-hidden="true"></i> Свяжитесь с нами</h3>
-            <div class="contact-row"><i class="fas fa-user" aria-hidden="true"></i><span>Виктория Рассохина</span></div>
-            <div class="contact-row"><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:+79184932008">+7 (918) 493-20-08</a></div>
-            <div class="contact-row"><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/79184932008" target="_blank" rel="noopener">WhatsApp</a></div>
-            <div class="contact-row"><i class="fas fa-comment-dots" aria-hidden="true"></i><a href="https://max.ru/chat/?phone=79184932008" target="_blank" rel="noopener">Мессенджер Max</a></div>
-            <div class="contact-row"><i class="fas fa-location-dot" aria-hidden="true"></i><span>ул. Героя Яцкова И.В., д. 15, корпус 2</span></div>
-            <div class="contact-actions">
-              <a href="https://wa.me/79184932008" target="_blank" rel="noopener" class="btn btn-wa btn-sm"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
-              <a href="https://max.ru/chat/?phone=79184932008" target="_blank" rel="noopener" class="btn btn-max btn-sm"><i class="fas fa-comment-dots" aria-hidden="true"></i> Max</a>
-              <a href="tel:+79184932008" class="btn btn-phone btn-sm"><i class="fas fa-phone" aria-hidden="true"></i> Позвонить</a>
+        <h2 id="masters-title">Наши <em>специалисты</em></h2>
+        <div class="masters-grid">
+          <article>
+            <div class="portrait">
+              <img src="victoria-photo2.jpg" width="802" height="1200" alt="Виктория Рассохина" loading="lazy" decoding="async" />
             </div>
+            <h3>Виктория Рассохина</h3>
+            <p>Руководитель студии, сертифицированный специалист по эстетической и аппаратной косметологии.</p>
+          </article>
+          <article>
+            <div class="portrait">
+              <img src="Ella.jpg" width="960" height="1280" alt="Элла" loading="lazy" decoding="async" />
+            </div>
+            <h3>Элла</h3>
+            <p>Специалист по депиляции. Проводит шугаринг и восковую депиляцию.</p>
+          </article>
+          <article>
+            <div class="portrait manicure" role="img" aria-label="Иллюстрация ногтевого сервиса"></div>
+            <h3>Ирина</h3>
+            <p>Мастер ногтевого сервиса. Делает маникюр, педикюр и дизайн ногтей.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 id="contact-title">Запись <em>и контакты</em></h2>
+        <div class="contacts">
+          <div class="address">
+            <a class="number" href="tel:+79184932008">+7 (918) 493-20-08</a>
+            <p>Ежедневно с 9:00 до 21:00</p>
+            <div class="contact-actions">
+              <a class="btn lavender" href="https://wa.me/79184932008" target="_blank" rel="noopener noreferrer">WhatsApp <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#diagonal"/></svg></a>
+              <a class="btn outline" href="https://max.ru/chat/?phone=79184932008" target="_blank" rel="noopener noreferrer">MAX <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#diagonal"/></svg></a>
+            </div>
+            <p class="street-address">Краснодар, ул. Героя Яцкова И. В.,<br>дом 15, корпус 2</p>
+            <a class="map-link" href="https://yandex.ru/maps/35/krasnodar/?ll=39.040135%2C45.070855&amp;z=16&amp;mode=routes&amp;rtext=~45.070855%2C39.040135" target="_blank" rel="noopener noreferrer">Маршрут в Яндекс Картах <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#diagonal"/></svg></a>
           </div>
-          <div class="contact-card">
-            <h3><i class="fas fa-clock" aria-hidden="true"></i> Часы работы</h3>
-            <div class="contact-row"><i class="fas fa-calendar-check" aria-hidden="true"></i><span>Ежедневно</span></div>
-            <div class="contact-row"><i class="fas fa-sun" aria-hidden="true"></i><span>9:00 – 21:00</span></div>
-            <div class="note-box"><strong>Запись:</strong> через WhatsApp, мессенджер Max, по телефону или при личном визите.</div>
+          <div id="map" class="map">
+            <button type="button" id="showMap" class="btn white"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#location"/></svg> Показать Яндекс Карты</button>
+            <button type="button" id="hideMap" class="circle" aria-label="Закрыть карту" hidden><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#close"/></svg></button>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ПОДВАЛ -->
+  <section class="information" aria-label="Сведения о сайте">
+    <details class="container" id="privacy">
+      <summary>Конфиденциальность и данные сайта <svg aria-hidden="true" class="icon down" viewBox="0 0 24 24"><use href="#arrow"/></svg></summary>
+      <div class="privacy-copy">
+        <h3>Что остаётся в браузере</h3>
+        <p>Поиск и выбор процедуры работают на вашем устройстве. Страница не отправляет поисковые запросы или выбранную услугу в студию. Файл для проверки прайса также читается прямо в браузере.</p>
+        <p>Сайт не устанавливает собственные файлы cookie и не использует счётчики посещаемости. Когда вы меняете тему, браузер сохраняет её в локальном хранилище под именем <code>vr-theme</code>. Удалить настройку можно в браузере, очистив данные сайта.</p>
+        <h3>Адрес и геолокация</h3>
+        <p>Сайт не запрашивает координаты вашего устройства. Встроенная карта загружается только по кнопке. Яндекс при этом получает технические данные соединения и может использовать cookie. Нажмите крестик, чтобы закрыть карту.</p>
+        <p>Ссылка на маршрут открывает Яндекс Карты отдельно. Сайт передаёт координаты студии в Краснодаре. Карты могут использовать ваше местоположение в зависимости от разрешений браузера или приложения. Вы можете указать точку отправления вручную. <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener noreferrer">Политика Яндекса</a></p>
+        <h3>Связь со студией</h3>
+        <p>Ссылки WhatsApp и MAX открывают сторонние сервисы. Они получают адрес студии в мессенджере и технические данные соединения. Сайт не подставляет название процедуры в ссылку и не отправляет сообщения автоматически.</p>
+        <p>Если вы звоните или отправляете сообщение, студии становятся доступны ваш номер или профиль и сведения, которые вы сообщаете для согласования визита. Не отправляйте в чат медицинские документы, диагнозы или платёжные данные. Запись подтверждает специалист.</p>
+        <h3>Размещение и материалы</h3>
+        <p>Когда вы открываете сайт в интернете, хостинг получает технические данные запроса. При размещении на GitHub Pages сервис сохраняет IP-адрес посетителя в целях безопасности. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener noreferrer">Подробнее у GitHub</a></p>
+        <p>Кадры в фотокольце и изображение маникюра созданы с помощью ИИ. Они иллюстрируют направления ухода, без привязки к конкретным моделям оборудования или работам мастеров.</p>
+        <h3>Вопросы о ваших данных</h3>
+        <p>Чтобы уточнить, как используются сведения о записи, запросить их исправление или удаление, свяжитесь со студией Виктории Рассохиной по телефону <a href="tel:+79184932008">+7 (918) 493-20-08</a> или по адресу Краснодар, ул. Героя Яцкова И. В., дом 15, корпус 2.</p>
+      </div>
+    </details>
+  </section>
+
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="footer-brand">
-            <span class="logo-mark"><img src="logo.png" alt="" width="293" height="211" /></span>
-            <span><strong>Студия Виктории Рассохиной</strong><small>Эстетическая косметология</small></span>
-          </div>
-          <p class="footer-about">Профессиональный уход за кожей, аппаратная косметология, депиляция, ногтевой сервис в одном месте.</p>
-        </div>
-        <nav class="footer-col" aria-label="Навигация в подвале">
-          <h3>Навигация</h3>
-          <a href="#about">О студии</a>
-          <a href="#masters">Специалисты</a>
-          <a href="#services">Услуги и цены</a>
-          <a href="#map">Как найти</a>
-        </nav>
-        <div class="footer-col">
-          <h3>Контакты</h3>
-          <a href="tel:+79184932008">+7 (918) 493-20-08</a>
-          <a href="https://wa.me/79184932008" target="_blank" rel="noopener">WhatsApp</a>
-          <a href="https://max.ru/chat/?phone=79184932008" target="_blank" rel="noopener">Мессенджер Max</a>
-          <a href="#map">ул. Героя Яцкова, 15к2</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>© <span id="year">2026</span> Студия Виктории Рассохиной. Все права защищены.</p>
-        <!-- ВПИШИТЕ РЕАЛЬНЫЕ РЕКВИЗИТЫ и уберите комментарий. Раньше здесь были нули:
-             ИП Рассохина В. И. | ИНН 000000000000 | ОГРНИП 000000000000000 -->
-      </div>
-    </div>
+    <a href="#top" class="brand" aria-label="Студия Виктории Рассохиной, на главную"><svg class="monogram" aria-hidden="true" viewBox="0 0 90 78"><use href="#vr"/></svg>
+        <span>Студия Виктории<br>Рассохиной</span></a>
+    <small>© <span id="year">2026</span> Студия Виктории Рассохиной</small>
+    <a class="circle" href="#top" aria-label="Наверх"><svg aria-hidden="true" class="icon up" viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
   </footer>
 
-  <!-- ПЛАВАЮЩИЕ КНОПКИ СВЯЗИ -->
-  <aside class="sticky-buttons" id="stickyButtons" aria-label="Быстрая связь">
-    <a href="https://wa.me/79184932008" target="_blank" rel="noopener" class="float-btn wa" aria-label="Написать в WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i><span class="tip" aria-hidden="true">WhatsApp</span></a>
-    <a href="https://max.ru/chat/?phone=79184932008" target="_blank" rel="noopener" class="float-btn max" aria-label="Написать в Max"><i class="fas fa-comment-dots" aria-hidden="true"></i><span class="tip" aria-hidden="true">Max</span></a>
-    <a href="tel:+79184932008" class="float-btn phone" aria-label="Позвонить"><i class="fas fa-phone" aria-hidden="true"></i><span class="tip" aria-hidden="true">Позвонить</span></a>
-  </aside>
-  <button class="scroll-top" id="scrollTopBtn" type="button" aria-label="Наверх"><i class="fas fa-chevron-up" aria-hidden="true"></i></button>
-
-  <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Уведомление о cookie">
-    <p>Мы используем файлы cookie для улучшения работы сайта. Продолжая использовать сайт, вы соглашаетесь с нашей политикой.</p>
-    <button class="btn btn-primary btn-sm" id="acceptCookiesBtn" type="button">Согласен</button>
-  </div>
-
-  <script src="js/app.js"></script>
+  <dialog id="booking" aria-labelledby="bookingTitle">
+    <form method="dialog"><button class="circle" aria-label="Закрыть окно записи"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#close"/></svg></button></form>
+    <h2 id="bookingTitle">Запись <em>в студию</em></h2>
+    <div id="selectedService" hidden>
+      <p id="selection" hidden></p>
+      <button type="button" id="copyService" class="text-action">Скопировать название</button>
+      <span class="copy-feedback" role="status" id="copyStatus"></span>
+    </div>
+    <p>Согласуйте дату и время с Викторией. Название процедуры можно указать в сообщении самостоятельно.</p>
+    <a class="btn dark" id="bookWhatsapp" href="https://wa.me/79184932008" target="_blank" rel="noopener noreferrer">Написать в WhatsApp <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#diagonal"/></svg></a>
+    <a class="btn outline" href="https://max.ru/chat/?phone=79184932008" target="_blank" rel="noopener noreferrer">Написать в MAX <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#diagonal"/></svg></a>
+    <a class="btn outline" href="tel:+79184932008">+7 (918) 493-20-08 <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#phone"/></svg></a>
+    <small>Ежедневно с 9:00 до 21:00</small>
+    <a class="text-action" href="#privacy" id="bookingPrivacy">Как используются ваши данные</a>
+  </dialog>
 </body>
 </html>

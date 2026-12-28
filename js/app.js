@@ -7,7 +7,6 @@
 
   /* ---------- Хранилище без падений (приватный режим и т. п.) ---------- */
   const store = {
-    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
   };
 
@@ -18,7 +17,7 @@
      ========================================================= */
   const CATEGORIES = ['esthetic', 'spa', 'hardware', 'body', 'epilation'];
   const CATEGORY_LABELS = {
-    esthetic: 'Эстетическая', spa: 'СПА-программы', hardware: 'Аппаратная',
+    esthetic: 'Уход за лицом', spa: 'СПА-программы', hardware: 'Аппаратная косметология',
     body: 'Коррекция тела', epilation: 'Эпиляция'
   };
 
@@ -37,7 +36,7 @@
   };
 
   const CATEGORY_ALIASES = {
-    esthetic: ['esthetic', 'эстетическая', 'эстетика', 'эстетическаякосметология'],
+    esthetic: ['esthetic', 'эстетическая', 'эстетика', 'эстетическаякосметология', 'уходзалицом', 'лицо'],
     spa: ['spa', 'спа', 'спапрограммы', 'спапрограмма'],
     hardware: ['hardware', 'аппаратная', 'аппаратнаякосметология', 'аппарат'],
     body: ['body', 'коррекциятела', 'тело', 'коррекцияфигуры'],
@@ -162,52 +161,90 @@
     return i;
   }
 
+  const byId = id => document.getElementById(id);
+  const search = byId('priceSearch');
+  const results = byId('searchResults');
+  const pricePanel = byId('servicesContainer');
+  const tabs = [...document.querySelectorAll('.services-tabs .tab-btn')];
+  const tabList = document.querySelector('.services-tabs');
+  const clearSearch = byId('clearSearch');
   let currentItems = [];
+
+  function priceRow(item) {
+    if (item.type === 'subheader') return el('h3', 'price-sub', item.name);
+    if (item.type === 'gift') {
+      const gift = el('div', 'gift-note');
+      gift.append(icon(item.icon), el('span', null, item.name));
+      return gift;
+    }
+    const row = el('button', item.type === 'complex' ? 'price-complex' : 'price-item');
+    row.type = 'button';
+    row.dataset.book = item.name;
+    const mark = el('span', 'price-icon');
+    mark.append(icon(item.icon));
+    const text = el('span', 'price-text');
+    text.append(el('span', 'price-name', item.name));
+    if (item.desc) text.append(el('span', 'price-desc', item.desc));
+
+    const value = el('span', 'price-val');
+    if (item.oldPrice) {
+      const old = el('s', 'price-old', item.oldPrice);
+      old.append(el('span', 'sr-only', ' (прежняя цена)'));
+      value.append(old);
+    }
+    value.append(el('span', 'price-now', item.price || 'По запросу'));
+    const action = el('span', 'circle');
+    action.append(document.querySelector('.header-actions .btn .icon').cloneNode(true));
+    row.append(mark, text, value, action, el('span', 'sr-only', 'Записаться'));
+    return row;
+  }
 
   function renderServices(items) {
     currentItems = items;
-    CATEGORIES.forEach(cat => { const c = document.getElementById(cat); if (c) c.replaceChildren(); });
-
-    items.forEach(item => {
-      const box = document.getElementById(item.category);
-      if (!box) return;
-
-      if (item.type === 'subheader') {
-        box.appendChild(el('h3', 'price-sub', item.name));
-      } else if (item.type === 'gift') {
-        const g = el('div', 'gift-note');
-        g.append(icon(item.icon), el('span', null, item.name));
-        box.appendChild(g);
-      } else {
-        const card = el('div', item.type === 'complex' ? 'price-complex' : 'price-item');
-        const ic = el('div', 'price-icon'); ic.appendChild(icon(item.icon));
-        const text = el('div', 'price-text');
-        text.appendChild(el('span', 'price-name', item.name));
-        if (item.desc) text.appendChild(el('div', 'price-desc', item.desc));
-        card.append(ic, text);
-        if (item.price) {
-          const val = el('span', 'price-val');
-          if (item.oldPrice) {
-            val.classList.add('has-old');
-            const old = el('s', 'price-old', item.oldPrice);
-            old.append(el('span', 'sr-only', ' (прежняя цена)'));
-            val.append(old, el('span', 'price-now', item.price));
-          } else {
-            val.textContent = item.price;
-          }
-          card.appendChild(val);
-        }
-        box.appendChild(card);
-      }
-    });
-
-    CATEGORIES.forEach(cat => {
-      const box = document.getElementById(cat);
-      if (box && !box.children.length) box.appendChild(el('div', 'services-state', 'В этом разделе пока нет услуг.'));
-    });
-    document.getElementById('servicesContainer').setAttribute('aria-busy', 'false');
+    for (const cat of CATEGORIES) {
+      const list = items.filter(item => item.category === cat);
+      byId(cat).replaceChildren(...list.map(priceRow));
+      if (!list.length) byId(cat).append(el('p', 'services-state', 'В этом разделе пока нет услуг.'));
+    }
+    pricePanel.setAttribute('aria-busy', 'false');
+    search.disabled = false;
+    updateSearch();
     fixMissingIcons();
   }
+
+  function updateSearch() {
+    const query = norm(search.value);
+    results.hidden = !query;
+    clearSearch.hidden = !query;
+    tabList.hidden = !!query;
+    pricePanel.hidden = !!query;
+    results.replaceChildren();
+    byId('searchStatus').textContent = '';
+    if (!query) return;
+
+    const matches = currentItems.filter(item =>
+      ['item', 'complex'].includes(item.type) && norm(item.name + ' ' + item.desc).includes(query)
+    );
+    for (const cat of CATEGORIES) {
+      const group = matches.filter(item => item.category === cat);
+      if (!group.length) continue;
+      const list = el('div', 'search-group');
+      list.append(...group.map(priceRow));
+      results.append(el('h3', 'price-sub', CATEGORY_LABELS[cat]), list);
+    }
+    const empty = 'По этому запросу ничего не нашлось. Попробуйте другое название.';
+    if (!matches.length) results.append(el('p', 'services-state', empty));
+    byId('searchStatus').textContent = matches.length ? 'Найдено услуг: ' + matches.length : empty;
+  }
+  search.addEventListener('input', updateSearch);
+  clearSearch.addEventListener('click', () => {
+    search.value = '';
+    updateSearch();
+    tabList.querySelector('[aria-selected="true"]').focus({preventScroll: true});
+  });
+  search.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { search.value = ''; updateSearch(); }
+  });
 
   /** Если Font Awesome не знает иконку (например, Pro-иконка), ставим запасную — вместо пустого квадрата */
   function fixMissingIcons() {
@@ -228,30 +265,42 @@
   }
 
   function showLoadError() {
-    const box = document.getElementById('esthetic');
-    box.replaceChildren();
-    const s = el('div', 'services-state');
-    s.append('Не удалось загрузить прайс-лист. Обновите страницу или уточните цены по телефону ');
-    const a = el('a', null, '+7 (918) 493-20-08'); a.href = 'tel:+79184932008';
-    s.append(a, '.');
-    box.appendChild(s);
-    document.getElementById('servicesContainer').setAttribute('aria-busy', 'false');
+    currentItems = [];
+    search.value = '';
+    search.disabled = true;
+    updateSearch();
+    for (const cat of CATEGORIES) {
+      const message = el('p', 'services-state');
+      message.append('Не удалось загрузить прайс-лист. Уточните цены по телефону ');
+      const phone = el('a', null, '+7 (918) 493-20-08');
+      phone.href = 'tel:+79184932008';
+      message.append(phone, '.');
+      byId(cat).replaceChildren(message);
+    }
+    pricePanel.setAttribute('aria-busy', 'false');
   }
 
-  function waitForXLSX(ms) {
-    return new Promise(resolve => {
-      const t0 = Date.now();
-      (function poll() {
-        if (typeof XLSX !== 'undefined') return resolve(true);
-        if (Date.now() - t0 > ms) return resolve(false);
-        setTimeout(poll, 50);
-      })();
+  const workbookUrl = byId('downloadExcelBtn').href;
+
+  // При открытии index.html с диска fetch не может читать соседние файлы.
+  // Только в этом режиме загружаем копию таблицы из tools/preview.py.
+  function localWorkbook() {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'js/prices-local.js';
+      script.onload = () => resolve(script.dataset.xlsx);
+      script.onerror = () => reject(new Error('Локальная копия прайса недоступна'));
+      document.head.append(script);
     });
   }
 
   async function loadFromXlsx() {
-    if (!(await waitForXLSX(8000))) throw new Error('SheetJS не загрузился');
-    const res = await fetch('prices.xlsx', { cache: 'no-store' });
+    if (typeof XLSX === 'undefined') throw new Error('SheetJS не загрузился');
+    if (workbookUrl.startsWith('file:')) {
+      const wb = XLSX.read(await localWorkbook(), { type: 'base64' });
+      return normalizeRows(workbookToRows(wb));
+    }
+    const res = await fetch(workbookUrl, { cache: 'no-store' });
     if (!res.ok) throw new Error('prices.xlsx: HTTP ' + res.status);
     const wb = XLSX.read(await res.arrayBuffer(), { type: 'array' });
     return normalizeRows(workbookToRows(wb));
@@ -329,81 +378,199 @@
     await initServices();
   });
 
-  document.getElementById('downloadExcelBtn').addEventListener('click', () => {
-    // Отдаём исходный prices.xlsx целиком (вместе с листом «Инструкция»)
-    const a = document.createElement('a');
-    a.href = 'prices.xlsx'; a.download = 'prices.xlsx';
-    document.body.appendChild(a); a.click(); a.remove();
-  });
-
   initServices();
 
-  /* =========================================================
-     2. ВКЛАДКИ (ARIA tabs + клавиатура)
-     ========================================================= */
-  const tabs = [...document.querySelectorAll('.tab-btn')];
-  function selectTab(tab, focus) {
-    tabs.forEach(t => {
+  /* Вкладки, переходы из видео и быстрых ссылок */
+  function selectTab(tab, focus = false) {
+    search.value = '';
+    updateSearch();
+    for (const t of tabs) {
       const on = t === tab;
-      t.setAttribute('aria-selected', on);
+      t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.dataset.tab).classList.toggle('active', on);
-    });
-    if (focus) tab.focus();
-    tab.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+      byId(t.dataset.tab).classList.toggle('active', on);
+    }
+    if (focus) tab.focus({ preventScroll: true });
   }
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => selectTab(tab, false));
-    tab.addEventListener('keydown', (e) => {
-      let n = null;
-      if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
-      else if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
-      else if (e.key === 'Home') n = 0;
-      else if (e.key === 'End') n = tabs.length - 1;
-      if (n !== null) { e.preventDefault(); selectTab(tabs[n], true); }
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', event => {
+      const destinations = {
+        ArrowRight: (i+1) % tabs.length, ArrowLeft: (i+tabs.length-1) % tabs.length,
+        Home: 0, End: tabs.length-1
+      };
+      if (Object.hasOwn(destinations, event.key)) {
+        event.preventDefault();
+        selectTab(tabs[destinations[event.key]], true);
+      }
     });
   });
+  document.querySelectorAll('[data-category]').forEach(link => {
+    link.addEventListener('click', () => selectTab(byId('tab-' + link.dataset.category)));
+  });
 
-  /* =========================================================
-     3. МОБИЛЬНОЕ МЕНЮ
-     ========================================================= */
-  const menuBtn = document.getElementById('menuBtn');
-  const drawer = document.getElementById('drawer');
-  const overlay = document.getElementById('drawerOverlay');
-  const behind = [document.getElementById('navbar'), document.getElementById('main'), document.querySelector('.site-footer')];
+  /* Ссылки мессенджеров постоянны. Выбранная услуга не попадает в URL. */
+  const booking = byId('booking');
+  const selection = byId('selection');
+  const copyStatus = byId('copyStatus');
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-book]');
+    if (!trigger || !booking.showModal) return;
+    event.preventDefault();
+    selection.textContent = trigger.dataset.book;
+    byId('selectedService').hidden = selection.hidden = !selection.textContent;
+    copyStatus.textContent = '';
+    booking.showModal();
+  });
+  byId('copyService').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(selection.textContent);
+      copyStatus.textContent = 'Название скопировано';
+    } catch {
+      window.getSelection()?.selectAllChildren(selection);
+      copyStatus.textContent = 'Скопируйте выделенный текст вручную';
+    }
+  });
+  booking.addEventListener('close', () => {
+    selection.textContent = '';
+    copyStatus.textContent = '';
+  });
+  booking.addEventListener('click', event => {
+    if (event.target !== booking) return;
+    const {left,right,top,bottom} = booking.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) booking.close();
+  });
 
-  function setDrawer(open) {
-    drawer.inert = !open;
-    drawer.classList.toggle('open', open);
-    overlay.classList.toggle('open', open);
-    menuBtn.setAttribute('aria-expanded', open);
-    behind.forEach(n => { if (n) n.inert = open; });
-    document.body.style.overflow = open ? 'hidden' : '';
-    if (open) document.getElementById('drawerClose').focus();
-    else if (document.activeElement === document.body || drawer.contains(document.activeElement)) menuBtn.focus();
+  const privacy = byId('privacy');
+  function showPrivacy() {
+    if (location.hash !== '#privacy') return;
+    privacy.open = true;
+    privacy.scrollIntoView({block: 'start'});
   }
-  menuBtn.addEventListener('click', () => setDrawer(true));
-  document.getElementById('drawerClose').addEventListener('click', () => setDrawer(false));
-  overlay.addEventListener('click', () => setDrawer(false));
-  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    drawer.inert = true; drawer.classList.remove('open'); overlay.classList.remove('open');
-    menuBtn.setAttribute('aria-expanded', false);
-    behind.forEach(n => { if (n) n.inert = false; });
-    document.body.style.overflow = '';
-  }));
-  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('open')) setDrawer(false); });
-  window.matchMedia('(min-width: 861px)').addEventListener('change', (e) => { if (e.matches && drawer.classList.contains('open')) setDrawer(false); });
+  byId('bookingPrivacy').addEventListener('click', () => {
+    booking.close();
+    privacy.open = true;
+    privacy.querySelector('summary').focus({ preventScroll: true });
+  });
+  window.addEventListener('hashchange', showPrivacy);
+  document.addEventListener('prices:ready', showPrivacy, {once: true});
 
-  /* =========================================================
-     4. ГАЛЕРЕЯ
-     ========================================================= */
+  /* Меню, тема и прогресс чтения */
+  const navigation = document.querySelector('.navigation');
+  const menuBtn = byId('menuBtn');
+  const menu = byId('menu');
+  function setMenu(open) {
+    menu.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+  }
+  menuBtn.addEventListener('click', () => setMenu(menu.hidden));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', e => { if (!navigation.contains(e.target)) setMenu(false); });
+  document.addEventListener('focusin', e => { if (!navigation.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); }
+  });
+
+  const root = document.documentElement;
+  const themeBtn = byId('themeBtn');
+  function setTheme(dark) {
+    root.dataset.theme = dark ? 'dark' : 'light';
+    themeBtn.setAttribute('aria-pressed', String(dark));
+    themeBtn.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#18111b' : '#faf2f6';
+  }
+  setTheme(root.dataset.theme === 'dark');
+  themeBtn.addEventListener('click', () => {
+    setTheme(root.dataset.theme !== 'dark');
+    store.set('vr-theme', root.dataset.theme);
+  });
+  const navbar = byId('navbar');
+  const progress = byId('progress');
+  function updateScroll() {
+    const total = root.scrollHeight - innerHeight;
+    const percent = total > 0 ? Math.round(scrollY / total * 100) : 0;
+    progress.textContent = Math.max(0, Math.min(100, percent)) + '%';
+    navbar.classList.toggle('scrolled', scrollY > 24);
+  }
+  window.addEventListener('scroll', updateScroll, {passive: true});
+  window.addEventListener('resize', updateScroll);
+  new ResizeObserver(updateScroll).observe(document.body);
+  updateScroll();
+
+  /* Останавливаем кадры вне экрана. При экономии трафика оставляем постеры. */
+  const videos = document.querySelectorAll('.category video');
+  const motionButtons = document.querySelectorAll('.motion-btn');
+  const visible = new Set();
+  const hero = byId('top');
+  let paused = reduceMotion.matches || !!navigator.connection?.saveData;
+
+  function updateMotion() {
+    root.classList.toggle('paused', paused);
+    root.classList.toggle('motion-enabled', !paused);
+    hero.classList.toggle('offscreen', !visible.has(hero) || document.hidden);
+    motionButtons.forEach(btn => {
+      btn.title = paused ? 'Включить анимацию' : 'Остановить анимацию';
+      btn.setAttribute('aria-label', btn.title);
+    });
+    videos.forEach(video => {
+      if (paused || !visible.has(video) || document.hidden) { video.pause(); return; }
+      video.closest('.category').classList.add('arrived');
+      if (!video.hasAttribute('src')) video.src = video.dataset.src;
+      if (video.paused) video.play().catch(() => { /* Остаётся статичный кадр. */ });
+    });
+  }
+  motionButtons.forEach(btn => btn.addEventListener('click', () => {
+    paused = !paused;
+    updateMotion();
+  }));
+  reduceMotion.addEventListener('change', () => { paused = reduceMotion.matches; updateMotion(); });
+  document.addEventListener('visibilitychange', updateMotion);
+  const mediaObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting && entry.intersectionRatio > 0) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    updateMotion();
+  }, {threshold: [0, .01]});
+  [hero, ...videos].forEach(element => mediaObserver.observe(element));
+  updateMotion();
+
+  /* Статическая точка студии. Не делегируем виджету доступ к GPS. */
+  const map = byId('map');
+  const showMap = byId('showMap');
+  const hideMap = byId('hideMap');
+  showMap.addEventListener('click', () => {
+    if (map.querySelector('iframe')) return;
+    const frame = el('iframe');
+    frame.title = 'Краснодар, ул. Героя Яцкова И. В., 15к2';
+    frame.allow = "geolocation 'none'; camera 'none'; microphone 'none'";
+    frame.referrerPolicy = 'no-referrer';
+    frame.src = 'https://yandex.ru/map-widget/v1/?ll=39.040135%2C45.070855&pt=39.040135%2C45.070855%2Cpm2rdm&z=17';
+    showMap.hidden = true;
+    map.append(frame);
+    hideMap.hidden = false;
+    hideMap.focus({ preventScroll: true });
+  });
+  hideMap.addEventListener('click', () => {
+    map.querySelector('iframe')?.remove();
+    hideMap.hidden = true;
+    showMap.hidden = false;
+    showMap.focus({ preventScroll: true });
+  });
+
   const track = document.getElementById('galleryTrack');
   const prev = document.getElementById('galleryPrev');
   const next = document.getElementById('galleryNext');
-  const step = () => Math.max(track.clientWidth * 0.8, 200);
-  const scrollBehavior = () => (reduceMotion.matches ? 'auto' : 'smooth');
-  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: scrollBehavior() }));
-  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: scrollBehavior() }));
+  function moveGallery(direction) {
+    const positions = [...track.children].map(photo =>
+      Math.min(photo.offsetLeft - track.firstElementChild.offsetLeft, track.scrollWidth - track.clientWidth));
+    const left = direction > 0
+      ? positions.find(x => x > track.scrollLeft + 8)
+      : positions.reverse().find(x => x < track.scrollLeft - 8);
+    if (left !== undefined) track.scrollTo({ left, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  }
+  prev.addEventListener('click', () => moveGallery(-1));
+  next.addEventListener('click', () => moveGallery(1));
   function updateGalleryButtons() {
     prev.disabled = track.scrollLeft < 8;
     next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
@@ -416,47 +583,5 @@
     if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); }
   });
 
-  /* =========================================================
-     5. ПРОКРУТКА, ПОЯВЛЕНИЕ БЛОКОВ, КНОПКИ
-     ========================================================= */
-  const navbar = document.getElementById('navbar');
-  const scrollTopBtn = document.getElementById('scrollTopBtn');
-  const onScroll = () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 10);
-    scrollTopBtn.classList.toggle('visible', window.scrollY > 600);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-  scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: scrollBehavior() }));
-
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-    reveals.forEach(r => io.observe(r));
-  } else {
-    reveals.forEach(r => r.classList.add('visible'));
-  }
-
-  // Плавающие кнопки прячутся, когда на экране блок контактов или подвал
-  const sticky = document.getElementById('stickyButtons');
-  if ('IntersectionObserver' in window) {
-    const hide = new Set();
-    const so = new IntersectionObserver((entries) => {
-      entries.forEach(en => en.isIntersecting ? hide.add(en.target) : hide.delete(en.target));
-      sticky.classList.toggle('hidden', hide.size > 0);
-    }, { threshold: 0.15 });
-    [document.getElementById('contact'), document.querySelector('.site-footer')].forEach(n => n && so.observe(n));
-  }
-
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  /* ---------- Cookie ---------- */
-  const banner = document.getElementById('cookieBanner');
-  if (!store.get('cookiesAccepted')) setTimeout(() => banner.classList.add('show'), 1500);
-  document.getElementById('acceptCookiesBtn').addEventListener('click', () => {
-    store.set('cookiesAccepted', 'true');
-    banner.classList.remove('show');
-  });
+  byId('year').textContent = new Date().getFullYear();
 })();
